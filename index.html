@@ -287,7 +287,7 @@ function hilite(v){
   const n=composing&&mode!=="drill"&&v.length?v.length-1:v.length;let t=null,bad=false;
   for(let j=0;j<n;j++)if(v[j]!==cur[j])bad=true;
   if(bad)t={k:"bs",s:0};
-  else if(n<v.length){const a=kseq(cur[n]),p=kseq(v[n]);if(p.length<=a.length&&p.every((x,i)=>same(x,a[i])))t=p.length<a.length?a[p.length]:kseq(cur[n+1])[0];else t={k:"bs",s:0}}
+  else if(n<v.length){const a=[...cur.slice(n,n+4)].flatMap(kseq),p=kseq(v[n]);if(p.length<=a.length&&p.every((x,i)=>same(x,a[i])))t=a[p.length]||(mode!=="drill"?{k:" ",s:0}:null);else t={k:"bs",s:0}}
   else if(n<cur.length)t=kseq(cur[n])[0];else if(mode!=="drill")t={k:" ",s:0};
   if(!t){hands(null,null);return}
   const el=kb.querySelector('[data-k="'+t.k+'"]');if(el)el.classList.add("on");hands(t,el);
